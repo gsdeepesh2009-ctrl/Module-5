@@ -21,9 +21,23 @@ The program defines a class `Demo` with:
    - Create an instance of the `Demo` class.
    - Delete the object using the `del` keyword.
 ## Program
-Add code Here
+```
+class Demo:
+    def __init__(self):
+        self.status = "Alive"
+        print(self.status)
 
+    def __del__(self):
+        print("Object is being destroyed")
+
+
+obj = Demo()
+del obj
+```
 ## 🧪 Output
-
+```
+Alive
+Object is being destroyed
+```
 ## Result
-
+The program prints the instance’s status when it is created and a message when it is deleted. In this simple example, del obj removes the reference and typically triggers __del__ immediately.
