@@ -31,6 +31,87 @@ To write a Python program that uses **Hierarchical Inheritance** to input and di
 5. Display collected information using class methods.
 
 ## Program
-Add code here
-## Sample Output
+```
+class Details:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
 
+    def getName(self):
+        return self.name
+
+    def getAge(self):
+        return self.age
+
+
+class Employee(Details):
+    def __init__(self, name, age, employee_id, department):
+        super().__init__(name, age)
+        self.employee_id = employee_id
+        self.department = department
+
+    def getEmployeeDetails(self):
+        print("\nEmployee Details")
+        print("Name:", self.getName())
+        print("Age:", self.getAge())
+        print("Employee ID:", self.employee_id)
+        print("Department:", self.department)
+
+
+class Patient(Details):
+    def __init__(self, name, age, patient_id, disease):
+        super().__init__(name, age)
+        self.patient_id = patient_id
+        self.disease = disease
+
+    def getPatientDetails(self):
+        print("\nPatient Details")
+        print("Name:", self.getName())
+        print("Age:", self.getAge())
+        print("Patient ID:", self.patient_id)
+        print("Disease:", self.disease)
+
+
+employee = Employee(
+    input("Enter employee name: "),
+    int(input("Enter employee age: ")),
+    input("Enter employee ID: "),
+    input("Enter department: ")
+)
+
+patient = Patient(
+    input("Enter patient name: "),
+    int(input("Enter patient age: ")),
+    input("Enter patient ID: "),
+    input("Enter disease: ")
+)
+
+employee.getEmployeeDetails()
+patient.getPatientDetails()
+```
+## Sample Output
+```
+Enter employee name: Alex
+Enter employee age: 30
+Enter employee ID: E101
+Enter department: Sales
+Enter patient name: Sam
+Enter patient age: 25
+Enter patient ID: P201
+Enter disease: Flu
+
+Employee Details
+Name: Alex
+Age: 30
+Employee ID: E101
+Department: Sales
+
+Patient Details
+Name: Sam
+Age: 25
+Patient ID: P201
+Disease: Flu
+```
+**##Result**
+
+The program demonstrates hierarchical inheritance: Employee and Patient both inherit common details and methods from Details.
